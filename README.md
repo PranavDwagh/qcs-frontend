@@ -1,70 +1,212 @@
-# Getting Started with Create React App
+# Quick Contact Share (QCS) - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React SPA for creating and sharing digital contact cards with social media integration.
+
+## Features
+
+- 🔐 JWT-based authentication with OAuth (Google & Facebook)
+- 📇 Create and manage multiple contact cards
+- 🔗 Share cards via unique URLs
+- 📸 Download cards as PNG images
+- 🌓 Dark/Light theme toggle
+- 📱 Fully responsive design
+- ⚡ Fast and modern UI with Tailwind CSS
+
+## Tech Stack
+
+- React 18
+- React Router v6
+- Tailwind CSS
+- Axios (API calls)
+- React Icons
+- html2canvas (image generation)
+- Context API (state management)
+
+## Prerequisites
+
+- Node.js 14+ and npm
+- Backend API running (see qcs-backend)
+
+## Installation
+
+1. Navigate to frontend directory
+```bash
+cd qcs-frontend
+```
+
+2. Install dependencies
+```bash
+npm install
+```
+
+3. Configure environment
+```bash
+cp .env.example .env
+# Edit .env if your backend runs on a different port
+```
+
+4. Start development server
+```bash
+npm start
+```
+
+The app will open at `http://localhost:3000`
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
-
-Runs the app in the development mode.\
+Runs the app in development mode.
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### `npm run build`
+Builds the app for production to the `build` folder.
 
 ### `npm test`
+Launches the test runner in interactive watch mode.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project Structure
 
-### `npm run build`
+```
+src/
+├── components/          # Reusable components
+│   ├── Navbar.js       # Navigation bar with theme toggle
+│   └── PrivateRoute.js # Protected route wrapper
+├── contexts/           # React Context providers
+│   ├── AuthContext.js  # Authentication state
+│   └── ThemeContext.js # Theme state (dark/light)
+├── pages/             # Page components
+│   ├── Home.js        # Landing page
+│   ├── Login.js       # Login page
+│   ├── Signup.js      # Registration page
+│   ├── Dashboard.js   # User's cards dashboard
+│   ├── CardForm.js    # Create/Edit card form
+│   └── CardView.js    # Public card view
+├── services/          # API services
+│   └── api.js         # API client and endpoints
+├── App.js            # Main app with routing
+└── index.js          # Entry point
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Features Overview
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Authentication
+- Email/Password registration and login
+- Google OAuth integration
+- Facebook OAuth integration
+- JWT token management
+- Automatic token refresh
+- Protected routes
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Card Management
+- Create unlimited contact cards
+- Upload profile photos
+- Add contact details (email, mobile, PAN, Adhaar)
+- Add social media links (Facebook, Instagram, Twitter, YouTube)
+- Edit existing cards
+- Delete cards
+- View all your cards in dashboard
 
-### `npm run eject`
+### Sharing
+- Each card gets a unique shareable URL
+- Copy link to clipboard
+- Native share API support
+- Public access without login
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Image Export
+- Download cards as PNG images
+- Client-side generation using html2canvas
+- Maintains card styling in image
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Theme
+- Toggle between dark and light modes
+- Persistent theme preference
+- System preference detection
+- Smooth transitions
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## API Integration
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The frontend communicates with the Rails backend API:
 
-## Learn More
+- `POST /api/signup` - User registration
+- `POST /api/login` - User login
+- `DELETE /api/logout` - User logout
+- `GET /api/users/:user_id/cards` - Get all user cards
+- `POST /api/users/:user_id/cards` - Create new card
+- `GET /api/users/:user_id/cards/:id` - Get specific card
+- `PATCH /api/users/:user_id/cards/:id` - Update card
+- `DELETE /api/users/:user_id/cards/:id` - Delete card
+- `GET /api/cards/:share_token` - Public card access
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Environment Variables
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `REACT_APP_API_URL` - Backend API URL (default: http://localhost:3001/api)
 
-### Code Splitting
+## Building for Production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+1. Build the app
+```bash
+npm run build
+```
 
-### Analyzing the Bundle Size
+2. The `build` folder contains optimized production files
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+3. Deploy to your hosting service (Netlify, Vercel, etc.)
 
-### Making a Progressive Web App
+### Deployment Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Update `REACT_APP_API_URL` to your production API URL
+- Configure CORS in backend to allow your frontend domain
+- Set up OAuth redirect URLs for production domain
 
-### Advanced Configuration
+## Theme Customization
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The app uses Tailwind CSS with a custom theme. Edit `tailwind.config.js` to customize:
 
-### Deployment
+```javascript
+theme: {
+  extend: {
+    colors: {
+      primary: {
+        // Your custom colors
+      },
+    },
+  },
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Browser Support
 
-### `npm run build` fails to minify
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Troubleshooting
+
+### CORS Errors
+Ensure the backend CORS configuration includes your frontend URL.
+
+### OAuth Not Working
+- Check OAuth credentials in backend `.env`
+- Verify redirect URLs in OAuth provider settings
+- Backend must be running for OAuth callbacks
+
+### Images Not Loading
+- Check Active Storage configuration in backend
+- Verify image URLs in API responses
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a Pull Request
+
+## License
+
+MIT
+
+## Support
+
+For issues and questions, please create an issue in the repository.
